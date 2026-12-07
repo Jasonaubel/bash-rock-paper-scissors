@@ -22,4 +22,5 @@ None
 
 ## One thing I learned
 
-(write your own sentence here)
+I learned how to use a while loop to keep the game running until the player chooses to quit.
+
