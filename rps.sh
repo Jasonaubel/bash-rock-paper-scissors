@@ -8,5 +8,24 @@ echo "2) Paper"
 echo "3) Scissors"
 echo "Q) Quit"
 read -p "Your choice: " choice
-echo "You typed: $choice"
+# Check what the player typed
+case $choice in
+    1|2|3) ;;
+    q|Q) echo "Goodbye!"; exit ;;
+    *) echo "Please enter 1, 2, 3, or Q."; exit ;;
+esac
 
+# Turns a number into the weapon name
+weapon_name() {
+    case $1 in
+        1) echo "Rock" ;;
+        2) echo "Paper" ;;
+        3) echo "Scissors" ;;
+    esac
+}
+
+# Computer picks a random number from 1 to 3
+computer=$((RANDOM % 3 + 1))
+
+echo "You chose: $(weapon_name $choice)"
+echo "Computer chose: $(weapon_name $computer)"
