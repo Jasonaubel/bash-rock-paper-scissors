@@ -29,3 +29,13 @@ computer=$((RANDOM % 3 + 1))
 
 echo "You chose: $(weapon_name $choice)"
 echo "Computer chose: $(weapon_name $computer)"
+# Decide the winner
+if [[ $choice -eq $computer ]]; then
+    echo "IT'S A TIE!"
+elif [[ $choice -eq 1 && $computer -eq 3 ]] ||
+     [[ $choice -eq 2 && $computer -eq 1 ]] ||
+     [[ $choice -eq 3 && $computer -eq 2 ]]; then
+    echo "YOU WIN!"
+else
+    echo "YOU LOSE!"
+fi
